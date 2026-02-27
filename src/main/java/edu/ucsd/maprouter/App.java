@@ -2,7 +2,9 @@ package edu.ucsd.maprouter;
 
 public class App {
     public static void main(String[] args) {
-        MapRouter router = new MapRouter();
+        GoogleMapsClient googleMapsClient = new GoogleMapsClient();
+
+        MapRouter router = new MapRouter(googleMapsClient);
 
         System.out.println("--- Starting Navigation System ---");
 

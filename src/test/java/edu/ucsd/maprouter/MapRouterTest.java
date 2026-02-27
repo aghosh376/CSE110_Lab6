@@ -13,8 +13,9 @@ public class MapRouterTest {
      */
     @Test
     void testCalculateTravelTime() {
+        MockMapsClient mockClient = new MockMapsClient(12.5);
 
-        MapRouter router = new MapRouter();
+        MapRouter router = new MapRouter(mockClient);
 
         double result = router.calculateTravelTime("UCSD", "Airport");
 
@@ -27,12 +28,15 @@ public class MapRouterTest {
      */
     @Test
     void testDifferentTravelTime() {
+        MockMapsClient mockClient = new MockMapsClient(12.5);
 
-        MapRouter router = new MapRouter();
+        MapRouter router = new MapRouter(mockClient);
 
         double result = router.calculateTravelTime("UCSD", "Airport");
 
         assertEquals(12.5, result, "The travel time should be 12.5");
+
+        mockClient.setFixedTime(20.0);
 
         result = router.calculateTravelTime("UCSD", "Airport");
 

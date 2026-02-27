@@ -4,10 +4,14 @@ public class MapRouter {
     /**
      * Calculates travel time between two points.
      */
+    private IMapsClient mapsClient;
+
+    public MapRouter(IMapsClient mapsClient) {
+        this.mapsClient = mapsClient;
+    }
+
     public double calculateTravelTime(String start, String end) {
-        GoogleMapsClient client = new GoogleMapsClient();
-        
-        double time = client.getMinutesEstimate(start, end);
+        double time = mapsClient.getMinutesEstimate(start, end);
 
         System.out.println("Route found: " + time + " minutes.");
         return time;
